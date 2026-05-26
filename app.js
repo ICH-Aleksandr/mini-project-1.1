@@ -8,6 +8,8 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000;
 
+app.use(express.json());
+
 app.use("/auth", authRouter);
 app.use("/posts", postsRouter);
 
@@ -17,7 +19,6 @@ connectDB()
       console.log(`Server is running at http://127.0.0.1:${port}`);
     });
   })
-
   .catch((err) => {
-    console.error("Failed to connect db and start server!", error);
+    console.error("Failed to connect db and start server!", err);
   });

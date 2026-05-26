@@ -20,7 +20,7 @@ export async function connectDB() {
 
 export function getDB() {
   if (!db) {
-    throw new Error("Database not conncted");
+    throw new Error("Database not connected");
   }
   return db;
 }
